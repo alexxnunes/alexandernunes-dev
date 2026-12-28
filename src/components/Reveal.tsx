@@ -1,29 +1,62 @@
-import type { ReactNode } from "react";
-import { useReveal } from "../hooks/useReveal";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
 import { cn } from "../lib/cn";
 
 interface RevealProps {
   children: ReactNode;
   className?: string;
   delay?: number;
-  as?: "div" | "section" | "li" | "article";
+  direction?: "up" | "left" | "right" | "scale";
 }
 
-export function Reveal({ children, className, delay = 0, as = "div" }: RevealProps) {
-  const { ref, visible } = useReveal<HTMLDivElement>();
-  const Tag = as as "div";
+export function Reveal({
+  children,
+  className,
+  delay = 0,
+  direction = "up",
+}: RevealProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setVisible(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "0px 0px -40px 0px", threshold: 0.08 },
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  const style: CSSProperties = {
+    ["--reveal-delay" as string]: `${delay}ms`,
+  };
 
   return (
-    <Tag
+    <div
       ref={ref}
-      style={{ transitionDelay: `${delay}ms` }}
-      className={cn(
-        "transition-all duration-500 ease-out",
-        visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4",
-        className,
-      )}
+      data-dir={direction}
+      data-visible={visible ? "true" : "false"}
+      style={style}
+      className={cn("reveal-item", className)}
     >
       {children}
-    </Tag>
+    </div>
   );
 }

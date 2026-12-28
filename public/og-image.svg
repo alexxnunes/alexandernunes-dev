@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#D7D7D7" />
+  <polygon points="710,0 1200,0 1200,630 610,630" fill="#000000" />
+  <g opacity="0.08" stroke="#FFFFFF" stroke-width="1">
+    <line x1="780" y1="0" x2="780" y2="630" />
+    <line x1="920" y1="0" x2="920" y2="630" />
+    <line x1="1060" y1="0" x2="1060" y2="630" />
+    <line x1="650" y1="157" x2="1200" y2="157" />
+    <line x1="650" y1="315" x2="1200" y2="315" />
+    <line x1="650" y1="472" x2="1200" y2="472" />
+  </g>
+  <rect x="72" y="64" width="60" height="60" stroke="#000000" stroke-width="4" />
+  <text x="102" y="103" text-anchor="middle" fill="#000000" font-family="Montserrat, Arial, sans-serif" font-size="22" font-weight="800" letter-spacing="2">AN</text>
+  <text x="72" y="232" fill="#262626" font-family="Montserrat, Arial, sans-serif" font-size="26" font-weight="700">Olá, eu sou</text>
+  <text x="72" y="302" fill="#000000" font-family="Montserrat, Arial, sans-serif" font-size="44" font-weight="800">Alexander Ricardo Nunes</text>
+  <text x="72" y="352" fill="#404040" font-family="Montserrat, Arial, sans-serif" font-size="23" font-weight="700">Desenvolvedor Java e Spring Boot</text>
+  <text x="72" y="396" fill="#525252" font-family="Open Sans, Arial, sans-serif" font-size="19" font-weight="500">Sistemas em produção com agentes de IA, Docker e Linux.</text>
+  <rect x="760" y="210" width="356" height="210" stroke="#FFFFFF" stroke-width="5" />
+  <text x="938" y="286" text-anchor="middle" fill="#FFFFFF" font-family="Montserrat, Arial, sans-serif" font-size="28" font-weight="800" letter-spacing="7">PORTFÓLIO</text>
+  <text x="938" y="336" text-anchor="middle" fill="#D4D4D4" font-family="JetBrains Mono, monospace" font-size="16">confeita.online</text>
+  <text x="938" y="366" text-anchor="middle" fill="#D4D4D4" font-family="JetBrains Mono, monospace" font-size="16">inflint.com.br</text>
+  <text x="72" y="560" fill="#262626" font-family="JetBrains Mono, monospace" font-size="17" font-weight="500">alexxnunes.github.io/alexandernunes-dev</text>
+</svg>
